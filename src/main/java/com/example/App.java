@@ -10,6 +10,7 @@ public class App
         UC4(args);
         UC5(args);
         UC6(args);
+        UC7(args);
     }
     public static void UC1 (String[] args) 
     {
@@ -72,20 +73,16 @@ public class App
     }
 
     public static void UC6(String[] args) {
-    
+
         if (args.length == 0) {
             System.out.println("Hello, World!");
         } else {
             StringBuilder nameBuilder = new StringBuilder();
-
             for (String name : args) {
                 nameBuilder.append(name).append(", ");
             }
-
             String finalNames = nameBuilder.toString();
-            
             if (finalNames.length() > 0) {
-
                 finalNames = finalNames.substring(0, finalNames.length() - 2);
             }
 
@@ -93,7 +90,15 @@ public class App
         }
     }
 
+    public static void UC7(String[] args) {
+     
+        String names = "World";
 
+        if (args.length > 0) {
+            names = String.join(", ", args);
+        }
+
+        System.out.println("Hello, " + names + "!");
+    }
 }
-
 
