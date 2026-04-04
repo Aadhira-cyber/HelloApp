@@ -7,11 +7,13 @@ public class App
         UC1(args); 
         UC2(args);
         UC3(args);
+        UC4(args);
     }
     public static void UC1 (String[] args) 
     {
         System.out.println( "Hello World!" );
     }
+
     public static void UC2(String[] args) {
         if (args.length > 0) {
         String name = args[0];
@@ -20,12 +22,34 @@ public class App
     else{
         System.out.println("Hello, World!");}
     } 
+
     public static void UC3(String[] args){
         String name = "World";
         if (args.length>0){
             name = args[0];
         }
         System.out.println("Hello, "+name+"!");
+    }
+
+    public static void UC4(String[] args) {
+        String name;
+
+        if (args.length == 0) {
+            name = "World";
+        } else {
+
+            StringBuilder nameBuilder = new StringBuilder();
+
+            for (int i = 0; i < args.length; i++) {
+                nameBuilder.append(args[i]);
+
+                if (i < args.length - 1) {
+                    nameBuilder.append(", ");
+                }
+            }
+            name = nameBuilder.toString();
+        }
+        System.out.println("Hello, " + name + "!");
     }
 
 } 
